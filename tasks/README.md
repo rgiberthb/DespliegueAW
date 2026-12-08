@@ -23,27 +23,32 @@ mvn test
 
 ## Qué se ha hecho
 
-He refactorizado poco a poco el código original para dejar de usar tantos String e int y pasar a usar objetos del dominio.
+He refactorizado poco a poco el código original para reducir el uso de tipos primitivos y utilizar objetos que representan conceptos del dominio.
 
 ### Objetos de valor
-- **Identificador**: el id de la tarea. Solo admite letras, números, guiones y guiones bajos.
-- **Descripcion**: el texto de la tarea.
-- **NombreProyecto**: el nombre del proyecto.
-- **FechaLimite**: la fecha límite en formato yyyy-MM-dd. Tiene un método para saber si es hoy.
-- **FechaCreacion**: se guarda sola al crear la tarea.
 
-## Entidades
-- **Tarea**: tiene id, descripción, fecha de creación, fecha límite (opcional) y si está hecha o no. Aquí está la lógica de marcar, poner deadline, etc.
-- **Proyecto**: simplemente agrupa las tareas.
+- **Identificador**: el ID de la tarea. Solo admite letras y números.
+- **Descripcion**: representa el texto de la tarea.
+- **NombreProyecto**: representa el nombre del proyecto.
+- **FechaLimite**: representa la fecha límite en formato yyyy-MM-dd. Permite comprobar si coincide con el día actual.
+- **FechaCreacion**: representa la fecha en la que se crea una tarea.
 
-## Infraestructura
-`TaskList` es la que habla con la consola. Lee los comandos, convierte los strings a objetos del dominio y pinta los resultados. El dominio no usa tipos primitivos en los métodos públicos.
+### Entidades
+
+- **Tarea**: tiene identificador, descripción, fecha de creación, fecha límite opcional y estado de finalización. Contiene la lógica para marcarla como completada o pendiente y asignarle una fecha límite.
+- **Proyecto**: agrupa las tareas y permite añadirlas, buscarlas y eliminarlas.
+
+### Infraestructura
+
+`TaskList` se encarga de gestionar los comandos de consola, leer las entradas del usuario y mostrar los resultados. También coordina las operaciones entre proyectos y tareas, convirtiendo los datos introducidos en los objetos correspondientes del dominio.
+
+Las entidades y los objetos de valor concentran los datos y comportamientos relacionados con las tareas y los proyectos.
 
 ## Comandos disponibles
 
 - `add project <nombre>`
-- `add task <proyecto> <descripcion>` (id automático)
-- `add task <proyecto> <id> <descripcion>` (id personalizado)
+- `add task <proyecto> <descripcion>` (ID automático)
+- `add task <proyecto> <id> <descripcion>` (ID personalizado)
 - `check <id>` / `uncheck <id>`
 - `deadline <id> <yyyy-MM-dd>`
 - `today`

@@ -9,8 +9,8 @@ public final class Identificador {
         if (valor == null || valor.trim().isEmpty()) {
             throw new IllegalArgumentException("El identificador no puede estar vacio");
         }
-        if (!valor.matches("[a-zA-Z0-9_-]+")) {
-            throw new IllegalArgumentException("El identificador solo puede contener letras, numeros, guiones y guiones bajos");
+        if (!valor.matches("[a-zA-Z0-9]+")) {
+            throw new IllegalArgumentException("El identificador solo puede contener letras y numeros");
         }
         this.valor = valor;
     }
