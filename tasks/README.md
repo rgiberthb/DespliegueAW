@@ -8,7 +8,7 @@ Aplicación de consola para gestionar tareas y proyectos.
 ./run
 ```
 
-O con Maven:
+O si prefieres con Maven:
 
 ```bash
 mvn package appassembler:assemble
@@ -23,24 +23,21 @@ mvn test
 
 ## Qué se ha hecho
 
-Se ha refactorizado el código original para quitar la obsesión por los tipos primitivos e ir introduciendo un pequeño modelo de dominio.
+He refactorizado poco a poco el código original para dejar de usar tantos String e int y pasar a usar objetos del dominio.
 
 ### Objetos de valor
-
-- **Identificador**: el id de la tarea. Solo permite letras, números, guiones y guiones bajos.
+- **Identificador**: el id de la tarea. Solo admite letras, números, guiones y guiones bajos.
 - **Descripcion**: el texto de la tarea.
-- **NombreProyecto**: nombre del proyecto.
-- **FechaLimite**: fecha límite en formato yyyy-MM-dd. Tiene un método para saber si es hoy.
-- **FechaCreacion**: se guarda automáticamente al crear la tarea.
+- **NombreProyecto**: el nombre del proyecto.
+- **FechaLimite**: la fecha límite en formato yyyy-MM-dd. Tiene un método para saber si es hoy.
+- **FechaCreacion**: se guarda sola al crear la tarea.
 
-### Entidades
+## Entidades
+- **Tarea**: tiene id, descripción, fecha de creación, fecha límite (opcional) y si está hecha o no. Aquí está la lógica de marcar, poner deadline, etc.
+- **Proyecto**: simplemente agrupa las tareas.
 
-- **Tarea**: tiene identificador, descripción, fecha de creación, fecha límite (opcional) y si está completada o no. La lógica de marcar, poner deadline, etc. está aquí.
-- **Proyecto**: agrupa las tareas.
-
-### Infraestructura
-
-La clase `TaskList` es la que habla con la consola. Se encarga de leer los comandos, convertir los strings a objetos del dominio y mostrar los resultados. El dominio no usa tipos primitivos en los métodos públicos.
+## Infraestructura
+`TaskList` es la que habla con la consola. Lee los comandos, convierte los strings a objetos del dominio y pinta los resultados. El dominio no usa tipos primitivos en los métodos públicos.
 
 ## Comandos disponibles
 
